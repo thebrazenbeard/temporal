@@ -273,6 +273,8 @@ def _event_lock(events_root: Path, *, create: bool = True) -> Iterator[None]:
         else:
             import fcntl
 
+import utils.transport
+import utils.session
             fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
             try:
                 yield
